@@ -69,7 +69,11 @@
             body { background: white !important; }
             .print-break { page-break-before: always; }
         }
-    </style>
+    
+nav[aria-label="Navigasi Utama"]{display:flex;flex-wrap:wrap;overflow:visible;gap:6px}nav[aria-label="Navigasi Utama"] .nav-btn{min-width:0;white-space:normal;justify-content:center}#cms-profile-avatar{overflow:hidden}#cms-resource-search{min-width:0} .resource-cover{height:150px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#062152,#0b3d91);color:#f8e5a5;font-weight:800;letter-spacing:.06em;overflow:hidden}.resource-cover img{width:100%;height:100%;object-fit:cover}.resource-card{display:flex;flex-direction:column;gap:10px;min-width:0;overflow-wrap:anywhere}.resource-card a{align-self:flex-start;margin-top:auto}.cms-linked{margin:12px 0;padding:12px;border:1px solid #dbe5f3;border-radius:12px;background:#f7faff}.cms-linked a{display:block;padding:7px 0;color:#0b3d91;text-decoration:underline;font-weight:600;font-size:13px}.cms-linked strong{font-size:12px;color:#062152}.cms-resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px} @media(max-width:640px){body>header{position:static!important}nav[aria-label="Navigasi Utama"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}nav[aria-label="Navigasi Utama"] .nav-btn{padding:10px 7px;min-height:44px}#cms-profile-avatar{width:120px;height:120px}.cms-resource-grid{grid-template-columns:1fr}} 
+
+body>header>div{max-width:1440px;padding-top:12px;padding-bottom:10px}nav[aria-label="Navigasi Utama"]{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}nav[aria-label="Navigasi Utama"] .nav-btn{padding:9px 5px;min-height:44px;font-size:12px;line-height:1.25;text-align:center;align-items:center;gap:5px}nav[aria-label="Navigasi Utama"] .nav-btn svg{flex-shrink:0}nav[aria-label="Navigasi Utama"] .nav-btn:focus-visible{outline:2px solid #f5a623;outline-offset:2px}@media(max-width:1050px){nav[aria-label="Navigasi Utama"]{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:640px){nav[aria-label="Navigasi Utama"]{grid-template-columns:repeat(2,minmax(0,1fr))}nav[aria-label="Navigasi Utama"] .nav-btn{font-size:12px}}
+</style>
 </head>
 <body class="bg-[#F6F8FC] text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
@@ -168,26 +172,30 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
                     Siri 28 Ucapan
                 </button>
-            </nav>
+            <button onclick="switchTab('resources')" id="tab-resources" class="nav-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition text-blue-100 hover:bg-white/10">Pusat Sumber &amp; Media</button>
+</nav>
         </div>
     </header>
 
     <!-- Kandungan Utama -->
     <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex-1 w-full">
+<div id="cms-status" role="status" aria-live="polite" class="no-print text-xs text-slate-500 mb-3" hidden></div>
+<div id="training-storage-warning" role="alert" class="no-print mb-4 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900" hidden></div>
 
         <!-- ========================================================= -->
         <!-- TAB 1: PROFIL, KEYAKINAN & PERNAFASAN DIAFRAGMA           -->
         <!-- ========================================================= -->
         <section id="section-dashboard" class="tab-section space-y-6">
+<div id="cms-announcements" class="space-y-3"></div><div id="cms-announcement" hidden class="bg-amber-50 border border-amber-300 rounded-xl p-4 whitespace-pre-wrap"></div>
             <!-- Kad Ucapan Alu-aluan DrMSAR & Pengiktirafan KEPENTAS -->
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#D4AF37]/40 border-t-4 border-t-[#0B3D91] flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
                 <div class="space-y-2.5 max-w-2xl">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="inline-block text-xs font-bold text-[#0B3D91] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">Selamat Datang ke #BelajarBercakap</span>
+                        <span class="inline-block text-xs font-bold text-[#0B3D91] bg-blue-50 px-3 py-1 rounded-full border border-blue-200" id="cms-home-text">Selamat Datang ke #BelajarBercakap</span>
                         <span class="inline-block text-xs font-bold text-[#92400E] bg-[#FEF9E7] px-3 py-1 rounded-full border border-[#D4AF37]/60">"Lestarikan Bahasa, Senikan Bicara"</span>
                     </div>
-                    <h2 class="text-2xl font-extrabold text-[#062152]">Pengucapan Awam Bukan Sekadar Seni, Ia Adalah Sains.</h2>
-                    <p class="text-sm text-slate-600 leading-relaxed">
+                    <h2 class="text-2xl font-extrabold text-[#062152]" id="cms-home-title">Pengucapan Awam Bukan Sekadar Seni, Ia Adalah Sains.</h2>
+                    <p id="cms-home-intro" class="text-sm text-slate-600 leading-relaxed">
                         Buku kerja interaktif ini dibangunkan khas untuk peserta <strong>#BelajarBercakap bersama DrMSAR</strong> berasaskan bahan rujukan rasmi <strong>Kelab Pidato Perdana Antarabangsa (KEPENTAS)</strong> — iaitu e-buku <em>Anda Bisa Berbicara (Rumus 8×3™)</em> dan <em>Pemidato Versatil (Siri 28 Ucapan™)</em> karya Sandy Tan. Semua kemajuan anda disimpan secara automatik di peranti ini.
                     </p>
                 </div>
@@ -273,7 +281,7 @@
             <div class="bg-gradient-to-br from-[#062152] via-[#0B3D91] to-[#082B6B] text-white rounded-2xl p-6 sm:p-8 shadow-lg border-2 border-[#D4AF37]/60 relative overflow-hidden">
                 <div class="flex flex-col md:flex-row items-center md:items-start gap-6 relative z-10">
                     <!-- Monogram / Avatar Rasmi DrMSAR -->
-                    <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-gradient-to-br from-[#D4AF37] to-[#F5A623] p-1 shadow-xl shrink-0">
+                    <div id="cms-profile-avatar" class="w-32 h-32 sm:w-40 sm:h-40 rounded-2xl bg-gradient-to-br from-[#D4AF37] to-[#F5A623] p-1 shadow-xl shrink-0">
                         <div class="w-full h-full rounded-xl bg-[#062152] flex flex-col items-center justify-center text-center">
                             <span class="text-2xl sm:text-3xl font-black tracking-tight text-[#FDE68A]">DrMSAR</span>
                             <span class="text-[10px] font-bold uppercase tracking-widest text-blue-200 mt-1">Coach Bicara</span>
@@ -282,11 +290,11 @@
 
                     <div class="space-y-3 text-center md:text-left flex-1">
                         <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
-                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#D4AF37]/25 text-[#FDE68A] border border-[#D4AF37]/50">Jurulatih &amp; Pembimbing #BelajarBercakap</span>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#D4AF37]/25 text-[#FDE68A] border border-[#D4AF37]/50" id="cms-profile-text">Jurulatih &amp; Pembimbing #BelajarBercakap</span>
                             <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/10 text-blue-100 border border-white/20">Penggerak Ilmu KEPENTAS</span>
                         </div>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">DrMSAR — Pembimbing Pengucapan Awam Berimpak</h2>
-                        <p class="text-sm text-blue-100 leading-relaxed max-w-3xl">
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white" id="cms-profile-title">DrMSAR — Pembimbing Pengucapan Awam Berimpak</h2>
+                        <p id="cms-profile-bio" class="text-sm text-blue-100 leading-relaxed max-w-3xl">
                             Berpengalaman luas membimbing pelbagai lapisan masyarakat — daripada golongan profesional, pendidik, usahawan, pemimpin komuniti sehinggalah mahasiswa — untuk membina keyakinan pentas, menyusun gagasan dengan tajam, dan berbicara dengan penuh karisma melalui program <strong>#BelajarBercakap</strong>.
                         </p>
                         <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
@@ -321,21 +329,12 @@
                 </div>
             </div>
 
-            <!-- Tetapan Nombor WhatsApp DrMSAR (Untuk Butang Hantar Penilaian) -->
-            <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#D4AF37]/50 space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div>
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#B45309]">Tetapan Integrasi WhatsApp</span>
-                        <h3 class="text-lg font-extrabold text-[#062152]">Nombor WhatsApp Rasmi DrMSAR</h3>
-                        <p class="text-xs text-slate-500">Masukkan nombor WhatsApp DrMSAR (format antarabangsa tanpa tanda +, cth: <code>60123456789</code>) supaya butang <strong>"Hantar ke WhatsApp DrMSAR"</strong> pada Borang Penilaian terus membuka perbualan rasmi.</p>
-                    </div>
-                </div>
-                <div class="flex flex-col sm:flex-row gap-3">
-                    <input type="tel" id="drmsar-wa-input" oninput="saveDrMsarSettings()" placeholder="Contoh: 60123456789 (Biarkan kosong untuk pilih kenalan di WhatsApp)" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#D4AF37] focus:border-[#D4AF37] outline-none">
-                    <button onclick="saveDrMsarSettings(true)" class="px-5 py-2.5 rounded-xl bg-[#0B3D91] hover:bg-[#062152] text-white font-bold text-sm transition shadow">
-                        Simpan Nombor
-                    </button>
-                </div>
+            <!-- Nombor rasmi dikawal oleh Admin CMS -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#D4AF37]/50 space-y-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#B45309]">Hubungan rasmi</span>
+                <h3 class="text-lg font-extrabold text-[#062152]">Nombor WhatsApp Rasmi DrMSAR</h3>
+                <p id="drmsar-wa-status" class="text-sm font-semibold text-slate-700" aria-live="polite">Nombor rasmi sedang dimuatkan...</p>
+                <p class="text-xs text-slate-500">Nombor ini diurus melalui Admin CMS. Peserta tidak perlu menukar nombor penerima laporan.</p>
             </div>
         </section>
 
@@ -666,7 +665,7 @@
             </div>
         </section>
 
-    </main>
+    <section id="section-resources" class="tab-section hidden space-y-6"><div class="bg-white rounded-2xl border border-slate-200 p-6"><h2 class="text-xl font-extrabold text-[#062152]">Pusat Sumber &amp; Media</h2><p class="text-sm text-slate-600 mt-1">Nota, PDF, video dan bahan visual yang diterbitkan oleh DrMSAR.</p></div><div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3"><label for="cms-resource-search" class="block text-sm font-bold text-slate-700">Cari bahan pembelajaran</label><div class="flex flex-wrap gap-3"><input id="cms-resource-search" class="flex-1 rounded-xl border border-slate-300 p-3 text-sm" type="search" placeholder="Cari tajuk, penerangan atau modul..."><select id="cms-resource-kind" aria-label="Tapis jenis bahan" class="rounded-xl border border-slate-300 p-3 text-sm"><option value="">Semua jenis</option><option>PDF</option><option>Video</option><option>Slaid</option><option>E-buku</option><option>Gambar</option><option>Pautan</option></select></div><p id="cms-resource-count" role="status" class="text-xs text-slate-500">Memuatkan bahan...</p></div><div id="cms-resources" class="cms-resource-grid"></div><div id="cms-media" class="cms-resource-grid" hidden></div></section></main>
 
     <!-- Pengaki (Footer) -->
     <footer class="bg-white border-t border-slate-200 py-6 mt-8 no-print">
@@ -923,6 +922,7 @@
             siri28: {} // { 1: { completed: false, date: '', title: '', evaluator: '', notes: '', checks: [false,false,false,false] } }
         };
 
+        let trainingStorageBlocked = false;
         let appState = loadState();
         let currentRumusLevel = 1;
         let currentSiri28Filter = 'semua';
@@ -933,6 +933,7 @@
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (!raw) return JSON.parse(JSON.stringify(defaultState));
                 const parsed = JSON.parse(raw);
+                if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw Error("Format data latihan tidak sah");
                 return {
                     ...JSON.parse(JSON.stringify(defaultState)),
                     ...parsed,
@@ -941,18 +942,21 @@
                     fillers: { ...defaultState.fillers, ...(parsed.fillers || {}) }
                 };
             } catch (e) {
+                trainingStorageBlocked = true;
                 console.error('Ralat memuatkan data:', e);
                 return JSON.parse(JSON.stringify(defaultState));
             }
         }
 
         function persistState(showMsg = false) {
+            if (trainingStorageBlocked) { showToast("Data asal belum dapat dibaca. Penyimpanan disekat."); return; }
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
                 updateProgressStats();
                 if (showMsg) showToast('Disimpan secara automatik');
             } catch (e) {
                 console.error('Ralat menyimpan data:', e);
+                showToast('Data latihan gagal disimpan. Semak ruang penyimpanan pelayar.');
             }
         }
 
@@ -988,20 +992,19 @@
         // 3B. PROFIL DrMSAR & INTEGRASI WHATSAPP
         // -----------------------------------------------------------
         function renderDrMsarSettings() {
-            const input = document.getElementById('drmsar-wa-input');
-            if (input) input.value = appState.drmsarWhatsapp || '';
-        }
-
-        function saveDrMsarSettings(showMsg = false) {
-            const raw = (document.getElementById('drmsar-wa-input')?.value || '').replace(/[^0-9]/g, '');
-            appState.drmsarWhatsapp = raw;
-            persistState(showMsg);
+            const status = document.getElementById('drmsar-wa-status');
+            const phone = window.cmsOfficialWhatsapp;
+            if (status) status.textContent = typeof phone === 'string' && /^[1-9][0-9]{7,14}$/.test(phone)
+                ? '+' + phone : (window.cmsWhatsappLoaded ? 'Nombor rasmi tidak tersedia. Sila muat semula halaman atau hubungi pentadbir.' : 'Nombor rasmi sedang dimuatkan...');
         }
 
         function openWhatsAppWithText(message) {
-            const phone = (appState.drmsarWhatsapp || '').replace(/[^0-9]/g, '');
-            const baseUrl = phone ? `https://wa.me/${phone}` : 'https://wa.me/';
-            const url = `${baseUrl}?text=${encodeURIComponent(message)}`;
+            const phone = window.cmsOfficialWhatsapp;
+            if (typeof phone !== 'string' || !/^[1-9][0-9]{7,14}$/.test(phone)) {
+                showToast('Nombor WhatsApp rasmi tidak tersedia. Sila muat semula halaman.');
+                return;
+            }
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
             window.open(url, '_blank', 'noopener,noreferrer');
         }
 
@@ -1026,7 +1029,7 @@
                 return `
                     <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition ${checked ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'}">
                         <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleConfidence('${item.id}')" class="mt-0.5 w-4 h-4 accent-emerald-600 rounded cursor-pointer">
-                        <span class="text-sm ${checked ? 'line-through text-emerald-900' : 'text-slate-700'}">${item.text}</span>
+                        <span class="text-sm ${checked ? 'line-through text-emerald-900' : 'text-slate-700'}">${escapeHtml(item.text)}</span>
                     </label>
                 `;
             }).join('');
@@ -1116,11 +1119,14 @@
             renderRumusCards();
         }
 
+        let cmsLinkedResources = [];
+        function cmsSafeUrl(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null;}catch{return null;}}
+        function cmsLinks(target){const matches=cmsLinkedResources.filter(r=>r.content?.learning_target===target && cmsSafeUrl(r.content.url));if(!matches.length)return '';return '<div class="cms-linked"><strong>Bahan pembelajaran berkaitan</strong>'+matches.map(r=>'<a href="'+escapeHtml(cmsSafeUrl(r.content.url))+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(r.title)+' ↗</a>').join('')+'</div>';}
         function renderRumusCards() {
             const info = RUMUS_LEVEL_INFO[currentRumusLevel];
             document.getElementById('rumus-level-banner').innerHTML = `
-                <h3 class="text-lg font-extrabold text-[#FDE68A]">${info.title}</h3>
-                <p class="text-xs sm:text-sm text-blue-100 mt-1">${info.desc}</p>
+                <h3 class="text-lg font-extrabold text-[#FDE68A]">${escapeHtml(info.title)}</h3>
+                <p class="text-xs sm:text-sm text-blue-100 mt-1">${escapeHtml(info.desc)}</p>
             `;
 
             const items = RUMUS_8X3_DATA.filter(m => m.lvl === currentRumusLevel);
@@ -1141,8 +1147,9 @@
                                 <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800">Kaedah ${m.num}</span>
                                 ${saved.level === 3 ? '<span class="text-xs font-bold text-emerald-600 flex items-center gap-1">✓ Dikuasai</span>' : ''}
                             </div>
-                            <h4 class="text-base font-extrabold text-slate-900 mt-2">${m.title}</h4>
-                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${m.tip}</p>
+                            <h4 class="text-base font-extrabold text-slate-900 mt-2">${escapeHtml(m.title)}</h4>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHtml(m.tip)}</p>
+                            ${cmsLinks("rumus_"+m.id)}
                         </div>
 
                         <div class="space-y-3 pt-2 border-t border-slate-100">
@@ -1182,9 +1189,9 @@
             if (badge) badge.textContent = `${filtered.length} / ${VOCAB_PAIRS.length} perkataan`;
             list.innerHTML = filtered.length ? filtered.map(([eng, mal]) => `
                 <div class="p-3 rounded-xl bg-[#F6F8FC] border border-blue-100 flex items-center justify-between gap-2 text-xs">
-                    <span class="text-red-600 line-through font-semibold">${eng}</span>
+                    <span class="text-red-600 line-through font-semibold">${escapeHtml(eng)}</span>
                     <span class="text-slate-400">→</span>
-                    <span class="text-[#0B3D91] font-extrabold text-right">${mal}</span>
+                    <span class="text-[#0B3D91] font-extrabold text-right">${escapeHtml(mal)}</span>
                 </div>
             `).join('') : '<div class="col-span-full py-6 text-center text-xs text-slate-400">Tiada padanan ditemui.</div>';
         }
@@ -1226,17 +1233,18 @@
 
             container.innerHTML = `
                 <div class="border-b border-slate-100 pb-3">
-                    <h4 class="text-base font-extrabold text-[#062152]">${data.title}</h4>
-                    <p class="text-xs text-slate-600 mt-1">${data.sample}</p>
+                    <h4 class="text-base font-extrabold text-[#062152]">${escapeHtml(data.title)}</h4>
+                    <p class="text-xs text-slate-600 mt-1">${escapeHtml(data.sample)}</p>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                    ${data.words.map(w => `
-                        <button onclick="copyToClipboard('${escapeHtml(w)}')" class="px-3 py-1.5 rounded-lg bg-[#F6F8FC] hover:bg-[#FEF9E7] border border-blue-100 hover:border-[#D4AF37] text-xs font-semibold text-[#062152] transition active:scale-95">
-                            ${w}
+                    ${data.words.map((w, idx) => `
+                        <button data-cms-word="${idx}" class="px-3 py-1.5 rounded-lg bg-[#F6F8FC] hover:bg-[#FEF9E7] border border-blue-100 hover:border-[#D4AF37] text-xs font-semibold text-[#062152] transition active:scale-95">
+                            ${escapeHtml(w)}
                         </button>
                     `).join('')}
                 </div>
             `;
+            container.querySelectorAll('[data-cms-word]').forEach(b=>b.addEventListener('click',()=>copyToClipboard(data.words[Number(b.dataset.cmsWord)])));
         }
 
         function renderRhetoricGrid() {
@@ -1246,13 +1254,13 @@
                 <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 border-l-4 border-l-[#D4AF37] flex flex-col justify-between gap-3">
                     <div>
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0B3D91] border border-blue-100">#${r.num} • ${r.group}</span>
+                            <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0B3D91] border border-blue-100">#${r.num} • ${escapeHtml(r.group)}</span>
                         </div>
-                        <h4 class="text-base font-extrabold text-[#062152] mt-2">${r.name}</h4>
-                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">${r.def}</p>
+                        <h4 class="text-base font-extrabold text-[#062152] mt-2">${escapeHtml(r.name)}</h4>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHtml(r.def)}</p>
                     </div>
                     <div class="bg-[#FEF9E7] border border-[#D4AF37]/40 rounded-xl p-3 text-xs text-[#78350F] italic leading-relaxed">
-                        ${r.example}
+                        ${escapeHtml(r.example)}
                     </div>
                 </div>
             `).join('');
@@ -1567,7 +1575,7 @@
                 total += count;
                 return `
                     <button onclick="addFiller('${f.id}')" class="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-red-50 hover:border-red-200 active:scale-95 transition flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-700">${f.label}</span>
+                        <span class="text-xs font-bold text-slate-700">${escapeHtml(f.label)}</span>
                         <span class="px-2 py-0.5 rounded-full text-xs font-extrabold ${count > 0 ? 'bg-red-100 text-red-700' : 'bg-slate-200 text-slate-600'}">${count}</span>
                     </button>
                 `;
@@ -1624,14 +1632,14 @@
                     <div onclick="openSpeechModal(${s.id})" class="bg-white rounded-2xl p-5 shadow-sm border ${done ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200 hover:border-[#D4AF37]'} cursor-pointer transition hover:shadow-md flex flex-col justify-between gap-3">
                         <div>
                             <div class="flex items-center justify-between gap-2">
-                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${catColors[s.cat]}">${s.cat}</span>
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${catColors[s.cat]}">${escapeHtml(s.cat)}</span>
                                 <span class="text-xs font-extrabold ${done ? 'text-emerald-600' : 'text-slate-400'}">${done ? '✓ Selesai' : '#' + s.id}</span>
                             </div>
-                            <h3 class="text-base font-extrabold text-[#062152] mt-2.5">#${s.id}: ${s.title}</h3>
-                            <p class="text-xs text-slate-500 mt-1 line-clamp-2">${s.guide}</p>
+                            <h3 class="text-base font-extrabold text-[#062152] mt-2.5">#${s.id}: ${escapeHtml(s.title)}</h3>
+                            <p class="text-xs text-slate-500 mt-1 line-clamp-2">${escapeHtml(s.guide)}</p>
                         </div>
                         <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                            <span class="text-slate-500 font-medium">⏱ ${s.time}</span>
+                            <span class="text-slate-500 font-medium">⏱ ${escapeHtml(s.time)}</span>
                             <span class="font-bold text-[#0B3D91]">${done ? 'Lihat Penilaian →' : 'Buka Panduan →'}</span>
                         </div>
                     </div>
@@ -1647,8 +1655,8 @@
             const modalHtml = `
                 <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
                     <div>
-                        <span class="text-xs font-bold uppercase text-[#B45309]">Tugasan #${s.id} • ${s.cat} (${s.time})</span>
-                        <h3 class="text-xl font-extrabold text-[#062152] mt-0.5">${s.title}</h3>
+                        <span class="text-xs font-bold uppercase text-[#B45309]">Tugasan #${s.id} • ${escapeHtml(s.cat)} (${escapeHtml(s.time)})</span>
+                        <h3 class="text-xl font-extrabold text-[#062152] mt-0.5">${escapeHtml(s.title)}</h3>
                     </div>
                     <button onclick="closeModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
@@ -1658,7 +1666,8 @@
                 <div class="mt-4 space-y-5">
                     <div class="bg-[#F0F4FF] border border-blue-200 rounded-xl p-4">
                         <div class="text-xs font-extrabold uppercase text-[#0B3D91] mb-1">Panduan Penyediaan (Pemidato Versatil)</div>
-                        <p class="text-sm text-[#062152] leading-relaxed">${s.guide}</p>
+                        <p class="text-sm text-[#062152] leading-relaxed">${escapeHtml(s.guide)}</p>
+                        ${cmsLinks("speech_"+s.id)}
                     </div>
 
                     <div class="space-y-3">
@@ -1683,7 +1692,7 @@
                             ${s.criteria.map((c, idx) => `
                                 <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
                                     <input type="checkbox" id="m-chk-${idx}" ${checks[idx] ? 'checked' : ''} class="w-4 h-4 accent-emerald-600">
-                                    <span class="text-sm text-slate-700">${c}</span>
+                                    <span class="text-sm text-slate-700">${escapeHtml(c)}</span>
                                 </label>
                             `).join('')}
                         </div>
@@ -1795,9 +1804,10 @@
                 </div>
 
                 <div class="mt-4 space-y-4">
-                    <p class="text-xs text-slate-500">Salin rumusan di bawah untuk dihantar kepada <strong>DrMSAR</strong> (cth: melalui WhatsApp/Telegram) atau cetak sebagai rekod latihan anda.</p>
+                    <p class="text-xs text-slate-500">Rekod latihan disimpan pada pelayar dan peranti ini, bukan dalam akaun awan. Gunakan Backup latihan JSON untuk salinan peribadi. Salin rumusan di bawah untuk dihantar kepada <strong>DrMSAR</strong> (cth: melalui WhatsApp/Telegram) atau cetak sebagai rekod latihan anda.</p>
                     <textarea id="export-summary-text" readonly rows="11" class="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-slate-800 outline-none">${escapeHtml(summaryText)}</textarea>
                     <div class="flex flex-wrap justify-end gap-2 pt-1">
+                        <button onclick="downloadTrainingBackup()" class="px-4 py-2.5 rounded-xl bg-blue-50 text-[#0B3D91] font-bold text-sm border border-blue-200">Backup latihan JSON</button>
                         <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">Cetak / Simpan PDF</button>
                         <button onclick="copySummaryFromModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F5A623] hover:brightness-105 text-[#062152] font-bold text-sm shadow transition">Salin Rumusan</button>
                         <button onclick="sendSummaryToWhatsApp()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow transition">Hantar ke WhatsApp DrMSAR</button>
@@ -1805,6 +1815,17 @@
                 </div>
             `;
             showModal(modalHtml);
+        }
+
+        function downloadTrainingBackup() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                const data = raw ? JSON.parse(raw) : appState;
+                const backup = {format:'belajarbercakap-latihan',version:1,storage_key:STORAGE_KEY,exported_at:new Date().toISOString(),data};
+                const url=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));
+                const a=document.createElement('a');a.href=url;a.download='BelajarBercakap-Latihan-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+                showToast('Salinan latihan dieksport. Simpan secara peribadi.');
+            } catch(e) { showToast('Salinan latihan gagal. Data asal tidak diubah.'); }
         }
 
         function copySummaryFromModal() {
@@ -1876,6 +1897,7 @@
         }
 
         function executeResetAll() {
+            if (trainingStorageBlocked) { closeModal(); showToast("Data asal dilindungi. Reset disekat."); return; }
             localStorage.removeItem(STORAGE_KEY);
             appState = JSON.parse(JSON.stringify(defaultState));
             renderDashboard();
@@ -1901,6 +1923,7 @@
         // 10. PERMULAAN APLIKASI
         // -----------------------------------------------------------
         window.onload = function () {
+            if(trainingStorageBlocked){const warning=document.getElementById('training-storage-warning');warning.textContent='Data latihan asal tidak dapat dibaca. Penyimpanan dan reset disekat untuk melindungi rekod anda. Jangan kosongkan data pelayar. Hubungi DrMSAR.';warning.hidden=false;}
             renderDashboard();
             renderDrMsarSettings();
             renderRumusCards();
@@ -1912,5 +1935,58 @@
             updateProgressStats();
         };
     </script>
+<script>
+window.addEventListener('load', async()=>{
+ const status=document.getElementById('cms-status');
+ const str=(v, fallback)=>typeof v==='string'?v:fallback;
+ const arr=(v,fallback,n)=>Array.isArray(v)&&v.every(x=>typeof x==='string')&&(!n||v.length===n)?v:fallback;
+ const put=(id,v)=>{if(typeof v==='string')document.getElementById(id).textContent=v;};
+ try{
+ const rows=[];
+ for(let offset=0;;offset+=500){const response=await fetch('https://benyjznngqakwngwdmzw.supabase.co/rest/v1/cms_content?select=content_key,section,title,content,sort_order&is_published=eq.true&order=sort_order,content_key&limit=500&offset='+offset,{headers:{apikey:'sb_publishable_5rWjE_QK0xurWFjicebAwA_eBXZpzDM'},cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);const batch=await response.json();if(!Array.isArray(batch))throw Error('Format data tidak sah');rows.push(...batch);if(batch.length<500)break;if(rows.length>=5000)throw Error('Had rekod CMS');} 
+ const map=new Map(rows.map(r=>[r.content_key,r]));
+ const apply=(k,fn)=>{const r=map.get(k);if(r)fn(r,r.content||{});};
+ apply('home_welcome',(r,c)=>{put('cms-home-title',r.title);put('cms-home-text',c.text);});
+ apply('drmsar_profile',(r,c)=>{put('cms-profile-title',r.title);put('cms-profile-text',c.text);});
+ apply('home_intro',(r,c)=>put('cms-home-intro',c.text));
+ apply('profile_bio',(r,c)=>put('cms-profile-bio',c.text));
+ apply('home_announcement',(r,c)=>{if(typeof c.text==='string'&&c.text.trim()){put('cms-announcement',r.title+' — '+c.text);document.getElementById('cms-announcement').hidden=false;}});
+ apply('profile_media',(r,c)=>{if(typeof c.image_url==='string'&&c.image_url){try{const u=new URL(c.image_url);if(u.protocol==='https:'){const im=document.createElement('img');im.src=u.href;im.alt='DrMSAR';im.className='w-full h-full object-contain rounded-xl bg-[#062152]';im.referrerPolicy='no-referrer';const avatar=document.getElementById('cms-profile-avatar');im.onload=()=>avatar.replaceChildren(im);}}catch{}}if(typeof c.whatsapp==='string'&&/^[1-9][0-9]{7,14}$/.test(c.whatsapp)){window.cmsOfficialWhatsapp=c.whatsapp;}});
+ for(const x of CONFIDENCE_ITEMS)apply('confidence_'+x.id,(r)=>x.text=str(r.title,x.text));
+ for(const [k,x] of Object.entries(RUMUS_LEVEL_INFO))apply('level_'+k,(r,c)=>{x.title=str(r.title,x.title);x.desc=str(c.desc,x.desc);});
+ for(const x of RUMUS_8X3_DATA)apply('rumus_'+x.id,(r,c)=>{x.title=str(r.title,x.title);x.tip=str(c.tip,x.tip);});
+ for(const x of SIRI_28_DATA)apply('speech_'+x.id,(r,c)=>{x.title=str(r.title,x.title);x.time=str(c.time,x.time);x.guide=str(c.guide,x.guide);x.criteria=arr(c.criteria,x.criteria,4);});
+ VOCAB_PAIRS.forEach((x,i)=>apply('vocab_'+(i+1),(r,c)=>{x[0]=str(r.title,x[0]);x[1]=str(c.meaning,x[1]);}));
+ for(const [k,x] of Object.entries(NLP_SENSORY_DATA))apply('nlp_'+k,(r,c)=>{x.title=str(r.title,x.title);x.sample=str(c.sample,x.sample);x.words=arr(c.words,x.words);});
+ for(const x of RHETORIC_DATA)apply('rhetoric_'+x.num,(r,c)=>{x.name=str(r.title,x.name);x.group=str(c.group,x.group);x.def=str(c.definition,x.def);x.example=str(c.example,x.example);});
+ IMPROMPTU_FALLBACKS.forEach((x,i)=>apply('topic_'+(i+1),(r,c)=>{x.topic=str(r.title,x.topic);x.hook=str(c.hook,x.hook);x.points=arr(c.points,x.points,3);}));
+ for(const x of FILLER_WORDS)apply('filler_'+x.id,r=>x.label=str(r.title,x.label));
+
+ const safeUrl=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null;}catch{return null;}};
+ const extraRows=rows.filter(r=>typeof r.content_key==='string'&&['media','resource','announcement','vocab','retorik'].includes(r.section)&&new RegExp('^extra_'+r.section+'_[0-9a-f-]{36}$').test(r.content_key));
+ const el=(tag,cls,txt)=>{const n=document.createElement(tag);n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+ cmsLinkedResources=extraRows.filter(r=>r.section==='resource');
+ const card=(r)=>{const n=el('article','bg-white rounded-xl border border-slate-200 p-5 space-y-2');n.append(el('h3','font-bold text-[#062152]',str(r.title,'')));return n;};
+ for(const r of extraRows){const c=r.content||{};
+  if(r.section==='vocab'){VOCAB_PAIRS.push([str(r.title,''),str(c.meaning,'')]);}
+  else if(r.section==='retorik'){RHETORIC_DATA.push({num:RHETORIC_DATA.length+1,name:str(r.title,''),group:str(c.group,''),def:str(c.definition,''),example:str(c.example,'')});}
+  else if(r.section==='announcement'){const n=card(r);n.classList.add('border-amber-300','bg-amber-50');n.append(el('p','text-sm text-slate-700 whitespace-pre-wrap',str(c.text,'')));document.getElementById('cms-announcements').append(n);}
+ }
+ const library=extraRows.filter(r=>r.section==='resource'||r.section==='media');
+ const classify=r=>{if(r.section==='media')return 'Gambar';const k=String(r.content?.kind||'').toLowerCase();return /youtube|video/.test(k)?'Video':/pdf/.test(k)?'PDF':/slaid|slide/.test(k)?'Slaid':/e.?buku|ebook/.test(k)?'E-buku':/gambar|image/.test(k)?'Gambar':'Pautan';};
+ const youtubeId=value=>{try{const u=new URL(value);const host=u.hostname.toLowerCase();let id=host==='youtu.be'?u.pathname.split('/')[1]:['youtube.com','www.youtube.com','m.youtube.com'].includes(host)?(u.searchParams.get('v')||(/^\/(shorts|embed|live)\//.test(u.pathname)?u.pathname.split('/')[2]:null)):null;return /^[A-Za-z0-9_-]{11}$/.test(id||'')?id:null;}catch{return null;}};
+ const targetLabel=key=>map.get(key)?.title||'';
+ const renderLibrary=()=>{const q=document.getElementById('cms-resource-search').value.toLowerCase().trim(),kind=document.getElementById('cms-resource-kind').value,root=document.getElementById('cms-resources');root.replaceChildren();let count=0;
+ for(const r of library){const c=r.content||{},type=classify(r),url=safeUrl(r.section==='media'?c.image_url:c.url);if(!url||(kind&&kind!==type)||!(r.title+' '+(c.description||'')+' '+targetLabel(c.learning_target)).toLowerCase().includes(q))continue;count++;
+ const n=card(r);n.className='resource-card bg-white rounded-2xl border border-slate-200 p-4 shadow-sm';const cover=el('div','resource-cover',type);const yt=youtubeId(url);const thumb=safeUrl(c.thumbnail_url)||(type==='Gambar'?url:yt?'https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg':null);if(thumb){const im=el('img','');im.alt='Pratonton '+r.title;im.loading='lazy';im.referrerPolicy='no-referrer';im.src=thumb;im.onerror=()=>cover.replaceChildren(document.createTextNode(type));cover.replaceChildren(im);}n.prepend(cover);n.append(el('p','text-xs font-bold text-amber-800',type));if(c.description)n.append(el('p','text-sm text-slate-600 whitespace-pre-wrap',str(c.description,'')));if(c.learning_target&&targetLabel(c.learning_target))n.append(el('p','text-xs text-blue-800 font-medium','Modul: '+targetLabel(c.learning_target)));const a=el('a','inline-block rounded-lg bg-[#0B3D91] text-white px-4 py-2 font-bold text-sm','Buka bahan ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';n.append(a);root.append(n);}
+ document.getElementById('cms-resource-count').textContent=count+' bahan dijumpai';if(!count)root.append(el('p','text-sm text-slate-500 p-3',library.length?'Tiada bahan sepadan dengan carian.':'Belum ada bahan diterbitkan.'));};
+ document.getElementById('cms-resource-search').addEventListener('input',renderLibrary);document.getElementById('cms-resource-kind').addEventListener('change',renderLibrary);renderLibrary();
+
+ renderDashboard();renderRumusCards();filterVocab();renderNlpWords();renderRhetoricGrid();renderBengkel();renderSiri28();updateProgressStats();
+ window.cmsWhatsappLoaded=true;renderDrMsarSettings();
+ status.textContent='';status.hidden=true;
+ }catch(e){window.cmsWhatsappLoaded=true;renderDrMsarSettings();status.textContent='Kandungan terkini tidak dapat dimuatkan sepenuhnya. Sila muat semula halaman. Rekod latihan kekal di pelayar ini.';status.hidden=false;console.warn('CMS:',e);}
+});
+</script>
 </body>
 </html>
