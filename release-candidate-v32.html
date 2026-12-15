@@ -329,21 +329,12 @@ body>header>div{max-width:1440px;padding-top:12px;padding-bottom:10px}nav[aria-l
                 </div>
             </div>
 
-            <!-- Tetapan Nombor WhatsApp DrMSAR (Untuk Butang Hantar Penilaian) -->
-            <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#D4AF37]/50 space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div>
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#B45309]">Tetapan Integrasi WhatsApp</span>
-                        <h3 class="text-lg font-extrabold text-[#062152]">Nombor WhatsApp Rasmi DrMSAR</h3>
-                        <p class="text-xs text-slate-500">Masukkan nombor WhatsApp DrMSAR (format antarabangsa tanpa tanda +, cth: <code>60123456789</code>) supaya butang <strong>"Hantar ke WhatsApp DrMSAR"</strong> pada Borang Penilaian terus membuka perbualan rasmi.</p>
-                    </div>
-                </div>
-                <div class="flex flex-col sm:flex-row gap-3">
-                    <input type="tel" id="drmsar-wa-input" oninput="saveDrMsarSettings()" placeholder="Contoh: 60123456789 (Biarkan kosong untuk pilih kenalan di WhatsApp)" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#D4AF37] focus:border-[#D4AF37] outline-none">
-                    <button onclick="saveDrMsarSettings(true)" class="px-5 py-2.5 rounded-xl bg-[#0B3D91] hover:bg-[#062152] text-white font-bold text-sm transition shadow">
-                        Simpan Nombor
-                    </button>
-                </div>
+            <!-- Nombor rasmi dikawal oleh Admin CMS -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#D4AF37]/50 space-y-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#B45309]">Hubungan rasmi</span>
+                <h3 class="text-lg font-extrabold text-[#062152]">Nombor WhatsApp Rasmi DrMSAR</h3>
+                <p id="drmsar-wa-status" class="text-sm font-semibold text-slate-700" aria-live="polite">Nombor rasmi sedang dimuatkan...</p>
+                <p class="text-xs text-slate-500">Nombor ini diurus melalui Admin CMS. Peserta tidak perlu menukar nombor penerima laporan.</p>
             </div>
         </section>
 
@@ -1001,20 +992,19 @@ body>header>div{max-width:1440px;padding-top:12px;padding-bottom:10px}nav[aria-l
         // 3B. PROFIL DrMSAR & INTEGRASI WHATSAPP
         // -----------------------------------------------------------
         function renderDrMsarSettings() {
-            const input = document.getElementById('drmsar-wa-input');
-            if (input) input.value = window.cmsOfficialWhatsapp || appState.drmsarWhatsapp || '';
-        }
-
-        function saveDrMsarSettings(showMsg = false) {
-            const raw = (document.getElementById('drmsar-wa-input')?.value || '').replace(/[^0-9]/g, '');
-            appState.drmsarWhatsapp = raw;
-            persistState(showMsg);
+            const status = document.getElementById('drmsar-wa-status');
+            const phone = window.cmsOfficialWhatsapp;
+            if (status) status.textContent = typeof phone === 'string' && /^[1-9][0-9]{7,14}$/.test(phone)
+                ? '+' + phone : (window.cmsWhatsappLoaded ? 'Nombor rasmi tidak tersedia. Sila muat semula halaman atau hubungi pentadbir.' : 'Nombor rasmi sedang dimuatkan...');
         }
 
         function openWhatsAppWithText(message) {
-            const phone = (window.cmsOfficialWhatsapp || appState.drmsarWhatsapp || '').replace(/[^0-9]/g, '');
-            const baseUrl = phone ? `https://wa.me/${phone}` : 'https://wa.me/';
-            const url = `${baseUrl}?text=${encodeURIComponent(message)}`;
+            const phone = window.cmsOfficialWhatsapp;
+            if (typeof phone !== 'string' || !/^[1-9][0-9]{7,14}$/.test(phone)) {
+                showToast('Nombor WhatsApp rasmi tidak tersedia. Sila muat semula halaman.');
+                return;
+            }
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
             window.open(url, '_blank', 'noopener,noreferrer');
         }
 
@@ -1961,7 +1951,7 @@ window.addEventListener('load', async()=>{
  apply('home_intro',(r,c)=>put('cms-home-intro',c.text));
  apply('profile_bio',(r,c)=>put('cms-profile-bio',c.text));
  apply('home_announcement',(r,c)=>{if(typeof c.text==='string'&&c.text.trim()){put('cms-announcement',r.title+' — '+c.text);document.getElementById('cms-announcement').hidden=false;}});
- apply('profile_media',(r,c)=>{if(typeof c.image_url==='string'&&c.image_url){try{const u=new URL(c.image_url);if(u.protocol==='https:'){const im=document.createElement('img');im.src=u.href;im.alt='DrMSAR';im.className='w-full h-full object-contain rounded-xl bg-[#062152]';im.referrerPolicy='no-referrer';const avatar=document.getElementById('cms-profile-avatar');im.onload=()=>avatar.replaceChildren(im);}}catch{}}if(typeof c.whatsapp==='string'&&/^[1-9][0-9]{7,14}$/.test(c.whatsapp)){window.cmsOfficialWhatsapp=c.whatsapp;const input=document.getElementById('drmsar-wa-input');input.value=c.whatsapp;input.readOnly=true;input.parentElement.querySelector('button')?.setAttribute('disabled','');}});
+ apply('profile_media',(r,c)=>{if(typeof c.image_url==='string'&&c.image_url){try{const u=new URL(c.image_url);if(u.protocol==='https:'){const im=document.createElement('img');im.src=u.href;im.alt='DrMSAR';im.className='w-full h-full object-contain rounded-xl bg-[#062152]';im.referrerPolicy='no-referrer';const avatar=document.getElementById('cms-profile-avatar');im.onload=()=>avatar.replaceChildren(im);}}catch{}}if(typeof c.whatsapp==='string'&&/^[1-9][0-9]{7,14}$/.test(c.whatsapp)){window.cmsOfficialWhatsapp=c.whatsapp;}});
  for(const x of CONFIDENCE_ITEMS)apply('confidence_'+x.id,(r)=>x.text=str(r.title,x.text));
  for(const [k,x] of Object.entries(RUMUS_LEVEL_INFO))apply('level_'+k,(r,c)=>{x.title=str(r.title,x.title);x.desc=str(c.desc,x.desc);});
  for(const x of RUMUS_8X3_DATA)apply('rumus_'+x.id,(r,c)=>{x.title=str(r.title,x.title);x.tip=str(c.tip,x.tip);});
@@ -1993,8 +1983,9 @@ window.addEventListener('load', async()=>{
  document.getElementById('cms-resource-search').addEventListener('input',renderLibrary);document.getElementById('cms-resource-kind').addEventListener('change',renderLibrary);renderLibrary();
 
  renderDashboard();renderRumusCards();filterVocab();renderNlpWords();renderRhetoricGrid();renderBengkel();renderSiri28();updateProgressStats();
+ window.cmsWhatsappLoaded=true;renderDrMsarSettings();
  status.textContent='';status.hidden=true;
- }catch(e){status.textContent='Kandungan terkini tidak dapat dimuatkan sepenuhnya. Sila muat semula halaman. Rekod latihan kekal di pelayar ini.';status.hidden=false;console.warn('CMS:',e);}
+ }catch(e){window.cmsWhatsappLoaded=true;renderDrMsarSettings();status.textContent='Kandungan terkini tidak dapat dimuatkan sepenuhnya. Sila muat semula halaman. Rekod latihan kekal di pelayar ini.';status.hidden=false;console.warn('CMS:',e);}
 });
 </script>
 </body>
