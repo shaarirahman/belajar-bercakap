@@ -3,7 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buku Kerja Interaktif #BelajarBercakap — DrMSAR &amp; KEPENTAS</title>
+    <title>#BelajarBercakap — CMS 3.3 Mobile App Edition</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <meta name="theme-color" content="#062152">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="BelajarBercakap">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Font: Inter -->
@@ -11,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
-        tailwind.config = {
+        if (typeof tailwind !== "undefined") tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
@@ -179,6 +184,10 @@ body>header>div{max-width:1440px;padding-top:12px;padding-bottom:10px}nav[aria-l
 
     <!-- Kandungan Utama -->
     <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex-1 w-full">
+<section id="pwa-panel" class="no-print mb-4 rounded-2xl border border-[#D4AF37] bg-white p-4 shadow-sm" style="border:1px solid #d4af37;border-radius:14px;padding:14px;margin-bottom:16px;background:white;color:#062152">
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><img src="./icon-192.png" width="48" height="48" alt="" style="border-radius:12px"><div style="flex:1;min-width:180px"><strong>#BelajarBercakap · Mobile App Edition</strong><p style="font-size:13px;margin:3px 0">CMS 3.3 · Pasang aplikasi, simpan rekod dan akses latihan terpilih tanpa internet.</p></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button id="pwa-install" type="button" aria-controls="pwa-help" aria-expanded="false" class="px-4 py-2 rounded-lg bg-[#0B3D91] text-white font-bold text-sm" style="background:#0b3d91;color:white;border-radius:8px;padding:10px">Pasang Aplikasi</button><a href="./offline.html" class="px-4 py-2 rounded-lg bg-blue-50 text-[#0B3D91] font-bold text-sm" style="background:#eff6ff;border-radius:8px;padding:10px;text-decoration:none">Nota &amp; Latihan Offline</a><button type="button" onclick="openExportModal()" class="px-4 py-2 rounded-lg bg-blue-50 text-[#0B3D91] font-bold text-sm" style="background:#eff6ff;border-radius:8px;padding:10px">Backup &amp; Restore</button></div>
+<p id="pwa-status" role="status" style="font-size:12px;margin:8px 0 0">Menyemak sokongan aplikasi...</p><div id="pwa-help" hidden style="font-size:13px;margin-top:8px"><p><strong>Android:</strong> Chrome → menu ⋮ → Install app atau Add to Home screen.</p><p><strong>iPhone:</strong> Safari → Share → Add to Home Screen → Open as Web App (jika ada) → Add.</p><p>Jika menggunakan pelayar dalam WhatsApp, buka pautan dalam Chrome atau Safari dahulu. Eksport rekod lama sebelum memasang; import melalui Backup &amp; Restore hanya jika rekod yang diperlukan tidak muncul. Restore menggantikan rekod semasa, bukan menggabungkannya.</p><p><strong>Rekod latihan:</strong> disimpan pada pelayar atau aplikasi di peranti ini, bukan diselaraskan secara automatik. Simpan fail backup secara peribadi. Jika anda menggunakan BBC Ujian, eksport rekod ujian yang diperlukan sebelum memasang aplikasi rasmi.</p><p><strong>Offline:</strong> buka dengan internet sehingga nota offline sedia. Nota asas dan pemasa boleh digunakan tanpa internet; kandungan CMS terkini, video dan WhatsApp memerlukan internet.</p></div></section>
 <div id="cms-status" role="status" aria-live="polite" class="no-print text-xs text-slate-500 mb-3" hidden></div>
 <div id="training-storage-warning" role="alert" class="no-print mb-4 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900" hidden></div>
 
@@ -999,6 +1008,7 @@ body>header>div{max-width:1440px;padding-top:12px;padding-bottom:10px}nav[aria-l
         }
 
         function openWhatsAppWithText(message) {
+            if (!navigator.onLine) { showToast("WhatsApp memerlukan internet."); return; }
             const phone = window.cmsOfficialWhatsapp;
             if (typeof phone !== 'string' || !/^[1-9][0-9]{7,14}$/.test(phone)) {
                 showToast('Nombor WhatsApp rasmi tidak tersedia. Sila muat semula halaman.');
@@ -1808,6 +1818,7 @@ body>header>div{max-width:1440px;padding-top:12px;padding-bottom:10px}nav[aria-l
                     <textarea id="export-summary-text" readonly rows="11" class="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-slate-800 outline-none">${escapeHtml(summaryText)}</textarea>
                     <div class="flex flex-wrap justify-end gap-2 pt-1">
                         <button onclick="downloadTrainingBackup()" class="px-4 py-2.5 rounded-xl bg-blue-50 text-[#0B3D91] font-bold text-sm border border-blue-200">Backup latihan JSON</button>
+                        <button onclick="openTrainingRestore()" class="px-4 py-2.5 rounded-xl bg-blue-50 text-[#0B3D91] font-bold text-sm border border-blue-200">Restore latihan JSON</button>
                         <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">Cetak / Simpan PDF</button>
                         <button onclick="copySummaryFromModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F5A623] hover:brightness-105 text-[#062152] font-bold text-sm shadow transition">Salin Rumusan</button>
                         <button onclick="sendSummaryToWhatsApp()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow transition">Hantar ke WhatsApp DrMSAR</button>
@@ -1821,7 +1832,7 @@ body>header>div{max-width:1440px;padding-top:12px;padding-bottom:10px}nav[aria-l
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 const data = raw ? JSON.parse(raw) : appState;
-                const backup = {format:'belajarbercakap-latihan',version:1,storage_key:STORAGE_KEY,exported_at:new Date().toISOString(),data};
+                const backup = {format:'belajarbercakap-latihan',version:1,storage_key:'drmsar_belajarbercakap_v1',source_edition:'CMS 3.3 Official',exported_at:new Date().toISOString(),data};
                 const url=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));
                 const a=document.createElement('a');a.href=url;a.download='BelajarBercakap-Latihan-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
                 showToast('Salinan latihan dieksport. Simpan secara peribadi.');
@@ -1988,5 +1999,6 @@ window.addEventListener('load', async()=>{
  }catch(e){window.cmsWhatsappLoaded=true;renderDrMsarSettings();status.textContent='Kandungan terkini tidak dapat dimuatkan sepenuhnya. Sila muat semula halaman. Rekod latihan kekal di pelayar ini.';status.hidden=false;console.warn('CMS:',e);}
 });
 </script>
+<script src="./pwa.js"></script>
 </body>
 </html>
